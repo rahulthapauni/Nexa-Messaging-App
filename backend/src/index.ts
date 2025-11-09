@@ -1,4 +1,5 @@
 import "dotenv/config";
+import path from "path";
 import express, { Request, Response } from "express";
 import cookieParser from "cookie-parser";
 import cors from "cors";
@@ -13,7 +14,6 @@ import { initializeSocket } from "./lib/socket";
 
 import router from "./routes";
 import "./config/passport.config";
-import path from "path";
 const app = express();
 const server = http.createServer(app);
 
