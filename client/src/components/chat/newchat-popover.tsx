@@ -3,11 +3,7 @@ import { useChat } from "@/hooks/use-chat";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/popover";
 import { Button } from "../ui/button";
 import { ArrowLeft, PenBoxIcon, Search, UsersIcon } from "lucide-react";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "../ui/input-group";
+import { InputGroup, InputGroupAddon, InputGroupInput } from "../ui/input-group";
 import { Spinner } from "../ui/spinner";
 import type { UserType } from "../../types/auth.type";
 import AvatarWithBadge from "../avatar-with-badge";
@@ -16,8 +12,7 @@ import { useNavigate } from "react-router-dom";
 
 export const NewChatPopover = memo(() => {
   const navigate = useNavigate();
-  const { fetchAllUsers, users, isUsersLoading, createChat, isCreatingChat } =
-    useChat();
+  const { fetchAllUsers, users, isUsersLoading, createChat, isCreatingChat } = useChat();
 
   const [isOpen, setIsOpen] = useState(false);
   const [isGroupMode, setIsGroupMode] = useState(false);
@@ -83,12 +78,7 @@ export const NewChatPopover = memo(() => {
   return (
     <Popover open={isOpen} onOpenChange={handleOpenChange}>
       <PopoverTrigger asChild>
-        <Button
-          onClick={() => setIsOpen(true)}
-          variant="ghost"
-          size="icon"
-          className="h-8 w-8"
-        >
+        <Button onClick={() => setIsOpen(true)} variant="ghost" size="icon" className="h-8 w-8">
           <PenBoxIcon className="!h-5 !w-5 !stroke-1" />
         </Button>
       </PopoverTrigger>
@@ -106,22 +96,16 @@ export const NewChatPopover = memo(() => {
                 <ArrowLeft size={16} />
               </Button>
             )}
-            <h3 className="text-lg font-semibold">
-              {isGroupMode ? "New Group" : "New Chat"}
-            </h3>
+            <h3 className="text-lg font-semibold">{isGroupMode ? "New Group" : "New Chat"}</h3>
           </div>
 
           <InputGroup>
             <InputGroupInput
               value={isGroupMode ? groupName : ""}
-              onChange={
-                isGroupMode ? (e) => setGroupName(e.target.value) : undefined
-              }
+              onChange={isGroupMode ? (e) => setGroupName(e.target.value) : undefined}
               placeholder={isGroupMode ? "Enter group name" : "Search name"}
             />
-            <InputGroupAddon>
-              {isGroupMode ? <UsersIcon /> : <Search />}
-            </InputGroupAddon>
+            <InputGroupAddon>{isGroupMode ? <UsersIcon /> : <Search />}</InputGroupAddon>
           </InputGroup>
         </div>
 
@@ -133,15 +117,10 @@ export const NewChatPopover = memo(() => {
           {isUsersLoading ? (
             <Spinner className="w-6 h-6" />
           ) : users && users?.length === 0 ? (
-            <div className="text-center text-muted-foreground">
-              No users found
-            </div>
+            <div className="text-center text-muted-foreground">No users found</div>
           ) : !isGroupMode ? (
             <>
-              <NewGroupItem
-                disabled={isCreatingChat}
-                onClick={() => setIsGroupMode(true)}
-              />
+              <NewGroupItem disabled={isCreatingChat} onClick={() => setIsGroupMode(true)} />
               {users?.map((user) => (
                 <ChatUserItem
                   key={user._id}
@@ -169,11 +148,7 @@ export const NewChatPopover = memo(() => {
             <Button
               onClick={handleCreateGroup}
               className="w-full"
-              disabled={
-                isCreatingChat ||
-                !groupName.trim() ||
-                selectedUsers.length === 0
-              }
+              disabled={isCreatingChat || !groupName.trim() || selectedUsers.length === 0}
             >
               {isCreatingChat && <Spinner className="w-4 h-4" />}
               Create Group
@@ -191,30 +166,28 @@ const UserAvatar = memo(({ user }: { user: UserType }) => (
     <AvatarWithBadge name={user.name} src={user.avatar ?? ""} />
     <div className="flex-1 min-w-0">
       <h5 className="text-[13.5px] font-medium truncate">{user.name}</h5>
-      <p className="text-xs text-muted-foreground">Hey there! I'm using whop</p>
+      <p className="text-xs text-muted-foreground">Hey there! I'm using Nexa</p>
     </div>
   </>
 ));
 
 UserAvatar.displayName = "UserAvatar";
 
-const NewGroupItem = memo(
-  ({ disabled, onClick }: { disabled: boolean; onClick: () => void }) => (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className="w-full flex items-center
+const NewGroupItem = memo(({ disabled, onClick }: { disabled: boolean; onClick: () => void }) => (
+  <button
+    onClick={onClick}
+    disabled={disabled}
+    className="w-full flex items-center
        gap-2 p-2 rounded-sm hover:bg-accent
        transition-colors text-left disabled:opacity-50
       "
-    >
-      <div className="bg-primary/10 p-2 rounded-full">
-        <UsersIcon className="size-4 text-primary" />
-      </div>
-      <span>New Group</span>
-    </button>
-  )
-);
+  >
+    <div className="bg-primary/10 p-2 rounded-full">
+      <UsersIcon className="size-4 text-primary" />
+    </div>
+    <span>New Group</span>
+  </button>
+));
 
 NewGroupItem.displayName = "NewGroupItem";
 
@@ -264,10 +237,7 @@ const GroupUserItem = memo(
       "
     >
       <UserAvatar user={user} />
-      <Checkbox
-        checked={isSelected}
-        onCheckedChange={() => onToggle(user._id)}
-      />
+      <Checkbox checked={isSelected} onCheckedChange={() => onToggle(user._id)} />
     </label>
   )
 );

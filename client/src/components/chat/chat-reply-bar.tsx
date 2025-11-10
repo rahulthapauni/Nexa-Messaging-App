@@ -10,8 +10,7 @@ interface Props {
 const ChatReplyBar = ({ replyTo, currentUserId, onCancel }: Props) => {
   if (!replyTo) return null;
 
-  const senderName =
-    replyTo.sender?._id === currentUserId ? "You" : replyTo.sender?.name;
+  const senderName = replyTo.sender?._id === currentUserId ? "You" : replyTo.sender?.name;
   return (
     <div
       className="absolute bottom-16 left-0 right-0
@@ -39,12 +38,7 @@ const ChatReplyBar = ({ replyTo, currentUserId, onCancel }: Props) => {
             </p>
           )}
         </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={onCancel}
-          className="shrink-0 siz-6"
-        >
+        <Button variant="ghost" size="icon" onClick={onCancel} className="shrink-0 siz-6">
           <X size={14} />
         </Button>
       </div>
