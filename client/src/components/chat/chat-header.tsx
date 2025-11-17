@@ -11,10 +11,7 @@ interface Props {
 }
 const ChatHeader = ({ chat, currentUserId }: Props) => {
   const navigate = useNavigate();
-  const { name, subheading, avatar, isOnline, isGroup } = getOtherUserAndGroup(
-    chat,
-    currentUserId
-  );
+  const { name, subheading, avatar, isOnline, isGroup } = getOtherUserAndGroup(chat, currentUserId);
 
   return (
     <div
@@ -33,19 +30,10 @@ const ChatHeader = ({ chat, currentUserId }: Props) => {
             onClick={() => navigate(PROTECTED_ROUTES.CHAT)}
           />
         </div>
-        <AvatarWithBadge
-          name={name}
-          src={avatar}
-          isGroup={isGroup}
-          isOnline={isOnline}
-        />
+        <AvatarWithBadge name={name} src={avatar} isGroup={isGroup} isOnline={isOnline} />
         <div className="ml-2">
           <h5 className="font-semibold">{name}</h5>
-          <p
-            className={`text-sm ${
-              isOnline ? "text-green-500" : "text-muted-foreground"
-            }`}
-          >
+          <p className={`text-sm ${isOnline ? "text-green-500" : "text-muted-foreground"}`}>
             {subheading}
           </p>
         </div>
